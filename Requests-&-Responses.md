@@ -48,7 +48,7 @@ Next, query string parameters will be validated. If any parameters contain illeg
 
 Once the requested action has been carried out, the final status determination will be made. If a request was made to a resource that does not exist (like Person 76 from above), a 404 Not Found will be returned.
 
-For simplicity, if a request succeeds, a 200 OK status will be returned. No further differentiation will be made.
+If a new resource is created, a 201 Created will be issued, along with a `Location` header that specifies the URI for the newly-created resource. If an existing resource is returned and/or updated, a 200 OK will be returned. If a resource is deleted, 204 No Content will be returned.
 
 If the server encounters an error processing the request, a 500 Internal Server Error will likely be issued, though another 5xx error may result.
 
@@ -76,4 +76,4 @@ When a collection of objects is returned, the root of the JSON document will be 
 Error Responses
 ---------------
 
-If an error occurs, and the HTTP status code is not 200, the response body will be a JSON object with a `message` property. This will be a string that describes the error encountered.
+If an error occurs, and the HTTP status code is not 2xx, the response body will be a JSON object with a `message` property. This will be a string that describes the error encountered.
